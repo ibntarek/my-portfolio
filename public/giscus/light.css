@@ -1,0 +1,133 @@
+/*! MIT License
+ * Copyright (c) 2018 GitHub Inc.
+ * https://github.com/primer/primitives/blob/main/LICENSE
+ */
+
+main {
+  --color-prettylights-syntax-comment: #6e7781;
+  --color-prettylights-syntax-constant: #0550ae;
+  --color-prettylights-syntax-entity: #8250df;
+  --color-prettylights-syntax-storage-modifier-import: #24292f;
+  --color-prettylights-syntax-entity-tag: #116329;
+  --color-prettylights-syntax-keyword: #cf222e;
+  --color-prettylights-syntax-string: #0a3069;
+  --color-prettylights-syntax-variable: #953800;
+  --color-prettylights-syntax-brackethighlighter-unmatched: #82071e;
+  --color-prettylights-syntax-invalid-illegal-text: #f6f8fa;
+  --color-prettylights-syntax-invalid-illegal-bg: #82071e;
+  --color-prettylights-syntax-carriage-return-text: #f6f8fa;
+  --color-prettylights-syntax-carriage-return-bg: #cf222e;
+  --color-prettylights-syntax-string-regexp: #116329;
+  --color-prettylights-syntax-markup-list: #3b2300;
+  --color-prettylights-syntax-markup-heading: #0550ae;
+  --color-prettylights-syntax-markup-italic: #24292f;
+  --color-prettylights-syntax-markup-bold: #24292f;
+  --color-prettylights-syntax-markup-deleted-text: #82071e;
+  --color-prettylights-syntax-markup-deleted-bg: #ffebe9;
+  --color-prettylights-syntax-markup-inserted-text: #116329;
+  --color-prettylights-syntax-markup-inserted-bg: #dafbe1;
+  --color-prettylights-syntax-markup-changed-text: #953800;
+  --color-prettylights-syntax-markup-changed-bg: #ffd8b5;
+  --color-prettylights-syntax-markup-ignored-text: #eaeef2;
+  --color-prettylights-syntax-markup-ignored-bg: #0550ae;
+  --color-prettylights-syntax-meta-diff-range: #8250df;
+  --color-prettylights-syntax-brackethighlighter-angle: #57606a;
+  --color-prettylights-syntax-sublimelinter-gutter-mark: #8c959f;
+  --color-prettylights-syntax-constant-other-reference-link: #0a3069;
+  --color-btn-text: #24292f;
+  --color-btn-bg: #f6f8fa;
+  --color-btn-border: rgb(31 35 40 / 15%);
+  --color-btn-shadow: 0 1px 0 rgb(31 35 40 / 4%);
+  --color-btn-inset-shadow: inset 0 1px 0 rgb(255 255 255 / 25%);
+  --color-btn-hover-bg: #f3f4f6;
+  --color-btn-hover-border: rgb(31 35 40 / 15%);
+  --color-btn-active-bg: hsl(220deg 14% 93% / 100%);
+  --color-btn-active-border: rgb(31 35 40 / 15%);
+  --color-btn-selected-bg: hsl(220deg 14% 94% / 100%);
+  --color-btn-primary-text: #fff;
+  --color-btn-primary-bg: #1f883d;
+  --color-btn-primary-border: rgb(31 35 40 / 15%);
+  --color-btn-primary-shadow: 0 1px 0 rgb(31 35 40 / 10%);
+  --color-btn-primary-inset-shadow: inset 0 1px 0 rgb(255 255 255 / 3%);
+  --color-btn-primary-hover-bg: #1a7f37;
+  --color-btn-primary-hover-border: rgb(31 35 40 / 15%);
+  --color-btn-primary-selected-bg: hsl(137deg 66% 28% / 100%);
+  --color-btn-primary-selected-shadow: inset 0 1px 0 rgb(0 45 17 / 20%);
+  --color-btn-primary-disabled-text: rgb(255 255 255 / 80%);
+  --color-btn-primary-disabled-bg: #94d3a2;
+  --color-btn-primary-disabled-border: rgb(31 35 40 / 15%);
+  --color-action-list-item-default-hover-bg: rgb(208 215 222 / 32%);
+  --color-segmented-control-bg: #eaeef2;
+  --color-segmented-control-button-bg: #fff;
+  --color-segmented-control-button-selected-border: #8c959f;
+  --color-fg-default: #1F2328;
+  --color-fg-muted: #656d76;
+  --color-fg-subtle: #6e7781;
+  --color-canvas-default: #fff;
+  --color-canvas-overlay: #fff;
+  --color-canvas-inset: #f6f8fa;
+  --color-canvas-subtle: #f6f8fa;
+  --color-border-default: #d0d7de;
+  --color-border-muted: hsl(210deg 18% 87% / 100%);
+  --color-neutral-muted: rgb(175 184 193 / 20%);
+  --color-accent-fg: #0969da;
+  --color-accent-emphasis: #0969da;
+  --color-accent-muted: rgb(84 174 255 / 40%);
+  --color-accent-subtle: #ddf4ff;
+  --color-success-fg: #1a7f37;
+  --color-attention-fg: #9a6700;
+  --color-attention-muted: rgb(212 167 44 / 40%);
+  --color-attention-subtle: #fff8c5;
+  --color-danger-fg: #d1242f;
+  --color-danger-muted: rgb(255 129 130 / 40%);
+  --color-danger-subtle: #ffebe9;
+  --color-primer-shadow-inset: inset 0 1px 0 rgb(208 215 222 / 20%);
+  --color-scale-gray-1: #eaeef2;
+  --color-scale-blue-1: #b6e3ff;
+
+  /*! Extensions from @primer/css/alerts/flash.scss */
+  --color-social-reaction-bg-hover: var(--color-scale-gray-1);
+  --color-social-reaction-bg-reacted-hover: var(--color-scale-blue-1);
+}
+
+main .pagination-loader-container {
+  background-image: url("https://github.com/images/modules/pulls/progressive-disclosure-line.svg");
+}
+
+main .gsc-loading-image {
+  background-image: url("https://github.githubassets.com/images/mona-loading-default.gif");
+}
+
+/* fonts (served from this site so the comment box matches it) */
+@font-face { font-family: 'Inter'; font-weight: 400; font-display: swap; src: url(fonts/inter-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 600; font-display: swap; src: url(fonts/inter-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans Arabic'; font-weight: 400; font-display: swap; src: url(fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2) format('woff2'); unicode-range: U+0600-06FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE80-FEFC; }
+@font-face { font-family: 'IBM Plex Sans Arabic'; font-weight: 600; font-display: swap; src: url(fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2) format('woff2'); unicode-range: U+0600-06FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE80-FEFC; }
+
+main { --site-surface:#FFFFFF; --site-subtle:#EEF4FF; --site-overlay:#FFFFFF; --site-line:#B9C9F0; --site-fg:#0B1F55; --site-muted:#4B5A7D; --site-primary:#09318D; --site-accent:#FC734D; --site-on-primary:#FFFFFF; --site-on-accent:#0B1F55; }
+
+/* ───── Site look for the comment box (visitors). Add ?owner=1 to a post URL to see the full, unmodified box. ───── */
+html, body, main { font-family: 'Inter', 'IBM Plex Sans Arabic', system-ui, sans-serif; background: transparent; }
+main { --color-canvas-default: var(--site-surface); --color-canvas-subtle: var(--site-subtle); --color-canvas-overlay: var(--site-overlay);
+  --color-border-default: var(--site-line); --color-border-muted: var(--site-line);
+  --color-fg-default: var(--site-fg); --color-fg-muted: var(--site-muted);
+  --color-accent-fg: var(--site-primary); --color-accent-emphasis: var(--site-primary);
+  --color-btn-primary-bg: var(--site-primary); --color-btn-primary-text: var(--site-on-primary); --color-btn-primary-border: transparent;
+  --color-btn-primary-hover-bg: var(--site-accent); --color-btn-primary-hover-border: transparent; }
+.gsc-comment-box-write .gsc-comment-box-buttons button[type="submit"]:hover { color: var(--site-on-accent); }
+/* quieter page: hide the details visitors do not need (moderation is done on GitHub Discussions) */
+.gsc-header, .gsc-comment-box-tabs, .gsc-comment-box-markdown-hint, .gsc-comment-box-md-toolbar, .gsc-comment-replies-count, .gsc-upvote-button { display: none !important; }
+/* only three reactions: 👍 👎 ❤️ */
+.gsc-reactions-popover .m-2 { display: flex; gap: 4px; }
+.gsc-reactions-popover .m-2 .gsc-emoji-button:nth-child(3), .gsc-reactions-popover .m-2 .gsc-emoji-button:nth-child(4), .gsc-reactions-popover .m-2 .gsc-emoji-button:nth-child(5),
+.gsc-reactions-popover .m-2 .gsc-emoji-button:nth-child(7), .gsc-reactions-popover .m-2 .gsc-emoji-button:nth-child(8) { display: none !important; }
+/* softer cards */
+.gsc-comment { border-radius: 14px; overflow: hidden; border-color: var(--site-line); }
+.gsc-comment-author-avatar img, .gsc-comment-author-avatar svg { border-radius: 50%; }
+.gsc-comment-box { border-radius: 14px; }
+.gsc-reactions-count { font-size: 0.8rem; color: var(--site-muted); font-weight: 500; }
+
+/* replying: the reply bar becomes a small "Reply" link that only opens the box when clicked (like Facebook) */
+.gsc-reply-box { background: transparent !important; border: 0 !important; padding: 0 14px 10px !important; }
+.gsc-reply-box button { width: auto !important; border: 0 !important; background: transparent !important; padding: 2px 0 !important; color: var(--site-primary) !important; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+.gsc-reply-box button:hover { color: var(--site-accent) !important; text-decoration: underline; }

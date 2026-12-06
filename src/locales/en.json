@@ -1,0 +1,131 @@
+{
+ "nav": {
+  "home": "Home",
+  "about": "About",
+  "contact": "Contact",
+  "menu": "Menu",
+  "expertise": "Expertise",
+  "work": "Work",
+  "blog": "Blog",
+  "skip": "Skip to content"
+ },
+ "hero": {
+  "sub": "Aspiring Cybersecurity Professional | Learning Web Application Security, Penetration Testing, and Vulnerability Assessment.",
+  "work": "Explore My Journey",
+  "cv": "Download CV",
+  "hello": "HELLO, I'M",
+  "name": "ZEAD",
+  "contact": "Get In Touch"
+ },
+ "about": {
+  "title": "About",
+  "text": "I'm a technology student with a deep passion for understanding how systems work, and for ethical hacking, penetration testing and security research. I enjoy looking at systems, networks and web applications from a security perspective, and I keep developing my practical cybersecurity skills through continuous learning and hands-on projects.",
+  "who": "Who I am:",
+  "alt": "Zead Ibn Tarek",
+  "glanceTitle": "At a glance",
+  "now": "Now",
+  "nowV": "I work in bug bounty",
+  "next": "Next",
+  "nextV": "Training or an opportunity at a company"
+ },
+ "labs": {
+  "progress": "In progress",
+  "planned": "Planned",
+  "done": "Completed"
+ },
+ "blog": {
+  "back": "Back",
+  "title": "Blog",
+  "intro": "Here I share step-by-step writeups, exploitation techniques, and security notes.",
+  "all": "All",
+  "filter": "Filter by topic",
+  "search": "Search writeups…",
+  "clear": "Clear search",
+  "sort": "Change sort order",
+  "newest": "Newest first",
+  "oldest": "Oldest first",
+  "none": "No writeups match your filter.",
+  "count": "writeups",
+  "more": "Load more",
+  "min": "min read",
+  "share": "Share:",
+  "copyLink": "Copy article link",
+  "discuss": "Reactions & comments",
+  "soon": "Comments and reactions will open soon.",
+  "read": "Read",
+  "home": "Home",
+  "category": "Category",
+  "allTypes": "All types",
+  "type": "Vulnerability type",
+  "other": "Other",
+  "clearAll": "Clear all",
+  "comments": "comments",
+  "powered": "Comments powered by"
+ },
+ "contact": {
+  "title": "Contact",
+  "text": "Open to cybersecurity opportunities, collaborations, and security discussions.",
+  "copy": "Copy {{name}}",
+  "copied": "Copied to clipboard",
+  "gmail": "Open in Gmail",
+  "mailApp": "Open in mail app",
+  "bot": "Friendly security bot",
+  "cvScan": "Scanning… your CV is being prepared",
+  "cvDone": "CV downloaded"
+ },
+ "status": {
+  "progress": "In progress",
+  "planned": "Planned",
+  "done": "Done"
+ },
+ "expertise": {
+  "title": "Expertise",
+  "foundations": "Foundations",
+  "tools": "Tools & Recon",
+  "vulns": "Vulnerabilities",
+  "verse": "وَقُلْ رَبِّ زِدْنِي عِلْمًا",
+  "verseRef": "Ta-Ha 20:114",
+  "skillsLabel": "Skills & concepts",
+  "areasLabel": "Focus areas",
+  "items": "items",
+  "programming": "Programming",
+  "quote": {
+   "foundations": "True security begins with questioning the obvious.",
+   "programming": "Understanding code is the first step to securing it.",
+   "vulns": "The strongest defense begins with understanding the weakness.",
+   "tools": "A tool is only as sharp as the mind that wields it."
+  },
+  "status": {
+   "done": "Practiced",
+   "learning": "Learning",
+   "basic": "Basics"
+  },
+  "hint": "Click a segment to explore",
+  "hintTap": "Tap a segment to explore"
+ },
+ "work": {
+  "title": "Work",
+  "projects": "Projects",
+  "labs": "Labs & Experiments",
+  "certs": "Certifications",
+  "writeups": "Writeups & Articles",
+  "empty": "Write-ups coming soon.",
+  "quoteCerts": "Every expert was once a curious beginner.",
+  "allPosts": "View all writeups"
+ },
+ "ui": {
+  "top": "Back to top"
+ },
+ "notfound": {
+  "title": "This page does not exist",
+  "text": "The link may be broken or the page was moved. Let’s get you back.",
+  "home": "Back to home"
+ },
+ "cat": {
+  "networks": "Networks",
+  "web": "Web",
+  "crypto": "Cryptography & Security",
+  "vulns": "Vulnerabilities",
+  "os": "OS"
+ }
+}

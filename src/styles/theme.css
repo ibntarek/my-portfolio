@@ -1,0 +1,102 @@
+/* ───────────────────────────────────────────────────────────
+   THEME — all colors live here. Change a value, the whole site follows.
+   Dark  (default): Black #02070A · Electric Blue #0297DE · Orange #FC734D
+   Light:           Deep Blue #09318D · White #FFFFFF · Coral #FC734D (hero sits on a deep-blue surface)
+   --primary = main brand color · --accent = highlight color
+   --g1 → --g2 = gradient used on big headline text
+   ─────────────────────────────────────────────────────────── */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg2: var(--surface);
+  --color-primary: var(--primary);
+  --color-accent: var(--accent);
+  --color-text: var(--fg);
+  --color-muted: var(--mut);
+  --color-line: var(--ln);
+  --color-on-primary: var(--on-primary);
+  --color-on-accent: var(--on-accent);
+}
+@theme {
+  --font-display: "Space Grotesk", "IBM Plex Sans Arabic", sans-serif;
+  --font-body: "Inter", "IBM Plex Sans Arabic", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-marq: marq 32s linear infinite;
+  @keyframes float { 50% { transform: translateY(-14px) rotate(3deg); } }
+  @keyframes marq { to { transform: translateX(-50%); } }
+}
+
+:root, :root[data-theme="dark"] {
+  --bg: #02070A;
+  --surface: #08131C;
+  --glass: rgba(8, 19, 28, .72);
+  --primary: #0297DE;
+  --accent: #FC734D;
+  --accent-text: #FC734D;   /* orange for SMALL text: same as accent in dark … */
+  --on-primary: #02070A;
+  --on-accent: #02070A;
+  --fg: #F2F7FB;
+  --mut: #8EA3B3;
+  --ln: #17303F;
+  --g1: #0297DE;
+  --g2: #FC734D;
+  --rule: #1E3A4D; --grid: rgba(2, 151, 222, .07); --plate-base: rgba(4, 12, 18, .78);
+  --edge: #17303F; --marquee-bg: transparent;
+  --footer-bg: #08131C; --footer-fg: #8EA3B3; --footer-border: 1px solid #17303F;
+  --num-stroke: #1E3A4D; --num-fill: transparent;
+  --band: color-mix(in srgb, var(--surface) 55%, transparent);
+  --glow1: rgba(2, 151, 222, .14); --glow2: rgba(252, 115, 77, .10);
+  --card-bg: rgba(10, 24, 35, .82); --card-edge: #1F3B50;
+  --card-shadow: 0 22px 40px -28px rgba(0, 0, 0, .95), inset 0 1px 0 rgba(255, 255, 255, .04);
+  --gn1: #8E8DA6; --gn2: #FC734D; /* hero name gradient (same look in EN + AR) */
+  --seg1: #0297DE; --seg2: #FC734D; --seg3: #8FD8FF; --seg4: #FFB38A;
+  --on-seg1: #02070A; --on-seg2: #02070A; --on-seg3: #02070A; --on-seg4: #02070A;
+  --mesh:
+    radial-gradient(1000px 650px at 50% -12%, #0297DE45, transparent 70%),
+    radial-gradient(800px 500px at 100% 55%, #0297DE1F, transparent 70%),
+    radial-gradient(900px 500px at 50% 118%, #FC734D33, transparent 70%);
+}
+/* LIGHT: soft blue-tinted page, deep-blue hero + footer, coral accent */
+:root[data-theme="light"] {
+  --bg: #EEF4FF;
+  --surface: #DFEAFF;
+  --glass: rgba(255, 255, 255, .78);
+  --primary: #09318D;
+  --accent: #FC734D;
+  --accent-text: #C2410C;   /* … darker in light mode so small text passes contrast (≈4.7:1 on the page background) */
+  --on-primary: #FFFFFF;
+  --on-accent: #0B1F55;
+  --fg: #0B1F55;
+  --mut: #43578C;
+  --ln: #C9D8F5;
+  --g1: #0F3CA8;
+  --g2: #FC734D;
+  --gn1: #FFC2AB; --gn2: #FC734D;
+  --rule: rgba(9, 49, 141, .6); --grid: rgba(9, 49, 141, .07); --plate-base: rgba(255, 255, 255, .72);
+  --edge: rgba(9, 49, 141, .38); --marquee-bg: rgba(9, 49, 141, .06);
+  --footer-bg: #09318D; --footer-fg: rgba(255, 255, 255, .88); --footer-border: 3px solid #FC734D;
+  --num-stroke: rgba(9, 49, 141, .34); --num-fill: rgba(252, 115, 77, .12);
+  --band: linear-gradient(180deg, #E2ECFF, #D3E2FF);
+  --glow1: rgba(252, 115, 77, .28); --glow2: rgba(36, 87, 199, .24);
+  --card-bg: linear-gradient(155deg, #FFFFFF 0%, #E9F0FF 100%); --card-edge: rgba(9, 49, 141, .32);
+  --card-shadow: 0 1px 0 #FFFFFF inset, 0 -2px 0 rgba(9, 49, 141, .07) inset, 0 2px 3px rgba(9, 49, 141, .14), 0 14px 22px -10px rgba(9, 49, 141, .38), 0 34px 44px -26px rgba(9, 49, 141, .55);
+  --seg1: #09318D; --seg2: #FC734D; --seg3: #5B7FE8; --seg4: #FFB08A;
+  --on-seg1: #FFFFFF; --on-seg2: #0B1F55; --on-seg3: #FFFFFF; --on-seg4: #0B1F55;
+  --mesh:
+    radial-gradient(1100px 700px at 15% -10%, rgba(36, 87, 199, .22), transparent 70%),
+    radial-gradient(900px 600px at 100% 40%, rgba(252, 115, 77, .14), transparent 70%),
+    radial-gradient(1000px 600px at 40% 110%, rgba(9, 49, 141, .16), transparent 70%);
+}
+
+/* The hero sits on a deep-blue surface in light mode (like the reference): re-map the tokens inside it. */
+:root[data-theme="light"] .hero-surface {
+  --fg: #FFFFFF; --mut: rgba(255, 255, 255, .8); --ln: rgba(255, 255, 255, .26);
+  --primary: #FFFFFF; --on-primary: #09318D;
+  --surface: #1E4FC4; --glass: rgba(255, 255, 255, .1);
+  --edge: rgba(255, 255, 255, .34); --marquee-bg: rgba(255, 255, 255, .07); --grid: rgba(255, 255, 255, .08);
+  color: var(--fg);
+  background:
+    radial-gradient(760px 620px at 76% 48%, rgba(86, 140, 255, .5), transparent 64%),
+    radial-gradient(1100px 700px at 12% -10%, #2E67E8 0%, transparent 68%),
+    linear-gradient(180deg, #09318D 0%, #0A3AA3 60%, #1648BE 100%);
+}

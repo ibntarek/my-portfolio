@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" role="img" aria-labelledby="t d" font-family="'Segoe UI', Roboto, Arial, sans-serif">
+  <title id="t">Man-in-the-Middle (MITM)</title>
+  <desc id="d">Comparison between HTTP and HTTPS. With HTTP the attacker between the user and the server can read the data as plain text. With HTTPS the attacker only sees encrypted data.</desc>
+  <defs>
+    <marker id="aBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#0297DE"/>
+    </marker>
+    <marker id="aOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#FC734D"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="420" rx="20" fill="#07111C"/>
+  <rect x="1" y="1" width="898" height="418" rx="19" fill="none" stroke="#1B2B3D" stroke-width="2"/>
+
+  <text x="450" y="46" text-anchor="middle" font-size="24" font-weight="700" fill="#F5F7FA">Man-in-the-Middle (MITM)</text>
+
+  <!-- Row A: HTTP -->
+  <text x="60" y="96" font-size="16" font-weight="700" fill="#FC734D">HTTP · Plain Text</text>
+
+  <rect x="60" y="112" width="140" height="60" rx="10" fill="#0B2A40" stroke="#0297DE" stroke-width="2"/>
+  <text x="130" y="148" text-anchor="middle" font-size="18" font-weight="600" fill="#F5F7FA">User</text>
+  <rect x="370" y="112" width="160" height="60" rx="10" fill="#2A1410" stroke="#FC734D" stroke-width="2"/>
+  <text x="450" y="148" text-anchor="middle" font-size="18" font-weight="600" fill="#F5F7FA">Attacker</text>
+  <rect x="700" y="112" width="140" height="60" rx="10" fill="#0B2A40" stroke="#0297DE" stroke-width="2"/>
+  <text x="770" y="148" text-anchor="middle" font-size="18" font-weight="600" fill="#F5F7FA">Server</text>
+
+  <line x1="202" y1="142" x2="368" y2="142" stroke="#FC734D" stroke-width="3" marker-end="url(#aOrange)"/>
+  <line x1="532" y1="142" x2="698" y2="142" stroke="#FC734D" stroke-width="3" marker-end="url(#aOrange)"/>
+  <rect x="212" y="128" width="146" height="28" rx="6" fill="#07111C" stroke="#FC734D" stroke-width="1.5"/>
+  <text x="285" y="147" text-anchor="middle" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#FFB199">password: 123456</text>
+  <rect x="542" y="128" width="146" height="28" rx="6" fill="#07111C" stroke="#FC734D" stroke-width="1.5"/>
+  <text x="615" y="147" text-anchor="middle" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#FFB199">password: 123456</text>
+
+  <text x="450" y="206" text-anchor="middle" font-size="14" fill="#8FA3B8">The attacker can read the data, and even modify it</text>
+
+  <line x1="60" y1="232" x2="840" y2="232" stroke="#1B2B3D" stroke-width="2"/>
+
+  <!-- Row B: HTTPS -->
+  <text x="60" y="266" font-size="16" font-weight="700" fill="#0297DE">HTTPS · Encrypted with TLS</text>
+
+  <rect x="60" y="282" width="140" height="60" rx="10" fill="#0B2A40" stroke="#0297DE" stroke-width="2"/>
+  <text x="130" y="318" text-anchor="middle" font-size="18" font-weight="600" fill="#F5F7FA">User</text>
+  <rect x="370" y="282" width="160" height="60" rx="10" fill="#2A1410" stroke="#FC734D" stroke-width="2"/>
+  <text x="450" y="318" text-anchor="middle" font-size="18" font-weight="600" fill="#F5F7FA">Attacker</text>
+  <rect x="700" y="282" width="140" height="60" rx="10" fill="#0B2A40" stroke="#0297DE" stroke-width="2"/>
+  <text x="770" y="318" text-anchor="middle" font-size="18" font-weight="600" fill="#F5F7FA">Server</text>
+
+  <line x1="202" y1="312" x2="368" y2="312" stroke="#0297DE" stroke-width="3" marker-end="url(#aBlue)"/>
+  <line x1="532" y1="312" x2="698" y2="312" stroke="#0297DE" stroke-width="3" marker-end="url(#aBlue)"/>
+
+  <rect x="212" y="298" width="146" height="28" rx="6" fill="#07111C" stroke="#0297DE" stroke-width="1.5"/>
+  <rect x="220" y="311" width="12" height="9" rx="2" fill="#0297DE"/>
+  <path d="M222.5 311 v-3 a3.5 3.5 0 0 1 7 0 v3" fill="none" stroke="#0297DE" stroke-width="1.6"/>
+  <text x="298" y="317" text-anchor="middle" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#7CCBF5">x9#Qa!7Zp$e2</text>
+
+  <rect x="542" y="298" width="146" height="28" rx="6" fill="#07111C" stroke="#0297DE" stroke-width="1.5"/>
+  <rect x="550" y="311" width="12" height="9" rx="2" fill="#0297DE"/>
+  <path d="M552.5 311 v-3 a3.5 3.5 0 0 1 7 0 v3" fill="none" stroke="#0297DE" stroke-width="1.6"/>
+  <text x="628" y="317" text-anchor="middle" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#7CCBF5">x9#Qa!7Zp$e2</text>
+
+  <text x="450" y="376" text-anchor="middle" font-size="14" fill="#8FA3B8">The attacker only sees random-looking data</text>
+</svg>

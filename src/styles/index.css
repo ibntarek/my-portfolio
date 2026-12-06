@@ -1,0 +1,11 @@
+@import "tailwindcss";
+@import "./theme.css";
+@import "./components.css";
+
+html { background: var(--bg); color: var(--fg); font-family: var(--font-body); }
+html[dir="rtl"] body { font-family: "IBM Plex Sans Arabic", var(--font-body); }
+body { margin: 0; transition: background-color .4s, color .4s; }
+body::before { content: ""; position: fixed; inset: 0; background: var(--mesh); z-index: -1; pointer-events: none; }
+::selection { background: var(--primary); color: var(--on-primary); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

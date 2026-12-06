@@ -455,3 +455,6 @@ html.menu-open [data-menu-hide] { opacity: 0 !important; visibility: hidden; tra
 @media (max-width: 639.98px) { .ctl { background: color-mix(in srgb, var(--bg) 88%, transparent); } }
 /* very narrow phones: the corner label of the menu may wrap, so tighten it */
 @media (max-width: 389.98px) { .menu-art-m ~ div > p { letter-spacing: .1em; font-size: 9px; } }
+/* Comment box (Giscus): size it ourselves, so its width never depends on a stylesheet fetched from giscus.app */
+.giscus, .giscus-frame, giscus-widget { display: block; width: 100%; max-width: 100%; }
+.giscus-frame { border: 0; color-scheme: light dark; }

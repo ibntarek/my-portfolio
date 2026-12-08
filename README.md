@@ -26,6 +26,9 @@ npm run preview   # serve the build locally
 | Work 3D ring (tiles, camera, speed) | `src/components/three/WorkScene.jsx` (+ icons in `icons.js`) |
 | Menu (5 links, robot hands, dot) | `src/components/layout/MenuOverlay.jsx` |
 | Header (logo + name pill: name shows only at the top of Home; tap on Home plays the shield animation) | `src/components/layout/Header.jsx` (+ `.brand*` in `components.css`) |
+| Blog shortcut in the header (Home only) | `src/components/ui/BlogButton.jsx` |
+| Theme / language switch effect (cheap sheet instead of a page snapshot) | `src/lib/veil.js` |
+| 3D on/off decision, quality tiers, `?3d=debug` | `src/lib/webgl.js` |
 | Download CV button (fingerprint scan, ~4 s, then the file is saved) | `src/components/ui/CvButton.jsx` (+ `.cv-*` in `components.css`, texts `contact.cvScan` / `contact.cvDone`) |
 | Intro screen | `src/components/ui/Preloader.jsx` (waits for fonts + 3D via `src/lib/intro.js`) |
 | Intro-screen logo pieces (wolf head + shield, drawn separately then joined) | `src/assets/logo-head.webp`, `src/assets/logo-shield.webp` (same 1:1 frame, so they stack exactly) |

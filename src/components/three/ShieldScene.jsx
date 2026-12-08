@@ -4,7 +4,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { shieldGeometry, keyholePlugGeometry } from './shield'
 import logo from '../../assets/logo-3d.webp'
 import { markReady } from '../../lib/intro'
-import { canUse3D } from '../../lib/webgl'
+import { canUse3D, quality, adaptive } from '../../lib/webgl'
 import { HERO3D } from '../../lib/scenePalette'
 
 const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim()
@@ -18,13 +18,13 @@ export default function ShieldScene() {
   useEffect(() => {
     const el = box.current
     let renderer
-    if (!canUse3D()) { setFailed(true); markReady('hero3d'); return }   // data-saver / low-memory device → static logo
+    if (!canUse3D()) { setFailed(true); markReady('hero3d'); return }   // no WebGL / data-saver / almost no memory → static logo
     try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' })
+      renderer = new THREE.WebGLRenderer({ antialias: quality().antialias, alpha: true, powerPreference: 'high-performance' })
     } catch { setFailed(true); markReady('hero3d'); return }
 
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
+    renderer.setPixelRatio(quality().dpr)
     renderer.toneMapping = THREE.ACESFilmicToneMapping
     renderer.toneMappingExposure = 1.05
     renderer.domElement.style.cssText = 'width:100%;height:100%;display:block'
@@ -96,17 +96,19 @@ export default function ShieldScene() {
       camera.updateProjectionMatrix()
       if (reduce) draw()
     }
+    const adapt = adaptive(renderer, resize)
     let first = true
     const draw = () => { renderer.render(scene, camera); if (first) { first = false; markReady('hero3d') } }
 
     const mouse = { x: 0, y: 0 }
     const onMove = (e) => { mouse.x = (e.clientX / innerWidth) * 2 - 1; mouse.y = (e.clientY / innerHeight) * 2 - 1 }
     let visible = true, raf = 0
-    const t0 = performance.now()
+    const t0 = performance.now(); let lastT = t0
     const tick = () => {
       raf = requestAnimationFrame(tick)
-      if (!visible || document.hidden) return
-      const t = (performance.now() - t0) / 1000
+      if (!visible || document.hidden) { lastT = performance.now(); return }
+      const now = performance.now(); adapt(Math.min((now - lastT) / 1000, 0.05)); lastT = now
+      const t = (now - t0) / 1000
       pivot.position.y = Math.sin(t * 0.9) * 0.1
       pivot.rotation.y += (Math.sin(t * 0.5) * 0.45 + mouse.x * 0.35 - pivot.rotation.y) * 0.05
       pivot.rotation.x += (mouse.y * 0.18 - pivot.rotation.x) * 0.05

@@ -30,7 +30,8 @@ export default function Expertise() {
   const { t } = useTranslation()
   const [active, setActive] = useState(0)
   const [touched, setTouched] = useState(false)   // false until the first click → the ring pulses to invite it
-  const pick = (i) => { setActive(i); setTouched(true) }
+  const pick = (i) => { setActive(i); setTouched(true) }                              // ring segment: open that area
+  const toggle = (i) => { setActive((a) => (a === i ? -1 : i)); setTouched(true) }    // arrow / header of a row: open it, or close it when it is already open (-1 = all closed)
   const ref = useRef(null)
   const seen = useInView(ref, { once: true, margin: '-80px' })
   const live = useInView(ref, { margin: '120px' })   // the dotted orbit only spins while the ring is near the screen
@@ -38,7 +39,7 @@ export default function Expertise() {
   const stages = skills.map((g) => ({ ...g, items: [...g.items].sort((a, b) => ORDER[a.status] - ORDER[b.status]), Icon: ICONS[g.group] || Layers, name: t('expertise.' + g.group) }))
   const n = stages.length, span = (Math.PI * 2) / n
   const total = stages.reduce((a, g) => a + g.items.length, 0)
-  const cur = stages[active]
+  const cur = stages[active]   // undefined while every area is closed
 
   return (
     <Section id="expertise" title={t('expertise.title')}>
@@ -74,8 +75,8 @@ export default function Expertise() {
           <div className="pointer-events-none absolute inset-0 grid place-items-center">
             <AnimatePresence mode="wait">
               <motion.div key={active} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} transition={{ duration: 0.25 }} className="w-[40%] text-center">
-                <p className="font-heading gradient-text text-5xl leading-none md:text-6xl">{cur.items.length}</p>
-                <p className="mt-2 font-display text-sm leading-tight md:text-base">{cur.name}</p>
+                <p className="font-heading gradient-text text-5xl leading-none md:text-6xl">{cur ? cur.items.length : total}</p>
+                <p className="mt-2 font-display text-sm leading-tight md:text-base">{cur ? cur.name : t('expertise.skillsLabel')}</p>
               </motion.div>
             </AnimatePresence>
           </div>
@@ -93,13 +94,13 @@ export default function Expertise() {
               const quote = t('expertise.quote.' + g.group, { defaultValue: '' })
               return (
                 <li key={g.group} className="legend glass rounded-2xl" data-on={active === i} style={{ '--c': `var(--seg${seg(i)})`, '--on': `var(--on-seg${seg(i)})` }}>
-                  <button onClick={() => pick(i)} aria-expanded={active === i} className="flex w-full items-center gap-4 p-4 text-start sm:p-5">
+                  <button onClick={() => toggle(i)} aria-expanded={active === i} className="flex w-full items-center gap-4 p-4 text-start sm:p-5">
                     <span className="legend-dot" aria-hidden><g.Icon className="size-5" strokeWidth={2} /></span>
                     <span className="min-w-0 flex-1">
                       <span className="block font-display text-lg">{g.name}</span>
                       <span className="block font-mono text-xs text-muted">{g.items.length} {t('expertise.items')}</span>
                     </span>
-                    <ChevronDown className="legend-chev size-5 shrink-0" aria-hidden />
+                    <span className="legend-chev" aria-hidden><ChevronDown className="size-5" /></span>
                   </button>
                   <AnimatePresence initial={false}>
                     {active === i && (

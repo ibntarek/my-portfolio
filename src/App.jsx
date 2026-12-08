@@ -14,7 +14,8 @@ import BackToTop from './components/ui/BackToTop'
 import { useIntroDone } from './lib/intro'
 import { registerLenis } from './lib/scrollLock'
 import site from './content/site'
-import menuArt from './assets/menu.webp'
+import menuArt from './assets/menu-d.webp'
+import menuArtM from './assets/menu-m.webp'
 
 const loadBlog = () => import('./pages/Blog')
 const loadPost = () => import('./pages/Post')   // markdown renderer only loads when an article is opened
@@ -49,7 +50,7 @@ export default function App() {
     const idle = window.requestIdleCallback || ((f) => setTimeout(f, 300))
     idle(() => {
       loadBlog(); loadPost()
-      const i = new Image(); i.src = menuArt; i.decode?.().catch(() => {})
+      const i = new Image(); i.src = matchMedia('(min-width: 1024px)').matches ? menuArt : menuArtM; i.decode?.().catch(() => {})
     })
   }, [introDone])
 

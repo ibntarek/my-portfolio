@@ -2,10 +2,11 @@ import { useEffect, useRef, useState } from 'react'
 import { lockScroll } from '../../lib/scrollLock'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { motion } from 'motion/react'
+import { AnimatePresence, motion } from 'motion/react'
 import LangToggle from '../ui/LangToggle'
 import ThemeToggle from '../ui/ThemeToggle'
 import MenuButton from '../ui/MenuButton'
+import BlogButton from '../ui/BlogButton'
 import MenuOverlay from './MenuOverlay'
 import site from '../../content/site'
 import logo from '../../assets/logo-3d.webp'
@@ -60,14 +61,18 @@ export default function Header() {
     return () => removeEventListener('keydown', k)
   }, [open])
 
+  // Show / hide on scroll. On Home the bar stays until you pass the hero (into About); on every other page (blog, article) it is shown
+  // at the very top and slides away as soon as you scroll down a little. In both cases it returns the moment you scroll up.
+  // A new page always starts with the bar visible (before, the "hidden" state of the previous page could carry over to the next one).
   useEffect(() => {
     let last = scrollY
+    setHidden(false)
     const onScroll = () => {
-      const about = document.getElementById('about')
-      const past = about ? about.getBoundingClientRect().top < innerHeight * 0.5 : false
       const y = scrollY
+      const about = isHome ? document.getElementById('about') : null
+      const past = isHome ? (about ? about.getBoundingClientRect().top < innerHeight * 0.5 : false) : y > 120
       setScrolled((was) => (was ? y > 40 : y > 90))
-      if (!past) setHidden(false)
+      if (y < 8 || !past) setHidden(false)
       else if (y > last + 2) setHidden(true)
       else if (y < last - 2) setHidden(false)
       last = y
@@ -75,7 +80,7 @@ export default function Header() {
     onScroll()
     addEventListener('scroll', onScroll, { passive: true })
     return () => removeEventListener('scroll', onScroll)
-  }, [])
+  }, [isHome, pathname])
 
   const away = hidden && !open
   return (
@@ -102,13 +107,20 @@ export default function Header() {
             </span>
           </Link>
           <div className="pointer-events-auto flex items-center gap-1.5 sm:gap-3">
+            <AnimatePresence initial={false}>
+              {isHome && !open && (
+                <motion.div key="blog" initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.7 }} transition={{ duration: 0.2 }}>
+                  <BlogButton label={t('nav.blog')} />
+                </motion.div>
+              )}
+            </AnimatePresence>
             <LangToggle />
             <ThemeToggle />
             <MenuButton open={open} onClick={() => setOpen(!open)} label={t('nav.menu')} />
           </div>
         </div>
       </motion.header>
-      <MenuOverlay open={open} go={go} />
+      <MenuOverlay open={open} go={go} onClose={() => setOpen(false)} />
     </>
   )
 }

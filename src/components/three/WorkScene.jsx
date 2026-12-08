@@ -5,7 +5,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import { ICONS } from './icons'
 import { WORK3D } from '../../lib/scenePalette'
-import { canUse3D } from '../../lib/webgl'
+import { canUse3D, quality, adaptive } from '../../lib/webgl'
 
 const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim()
 const TAU = Math.PI * 2
@@ -41,13 +41,13 @@ export default function WorkScene({ layers, active, onPick, onFail }) {
     const state = st.current
     if (!canUse3D()) { fail(); return }
     let renderer
-    try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' }) } catch { fail(); return }
+    try { renderer = new THREE.WebGLRenderer({ antialias: quality().antialias, alpha: true, powerPreference: 'high-performance' }) } catch { fail(); return }
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
+    renderer.setPixelRatio(quality().dpr)
     renderer.toneMapping = THREE.ACESFilmicToneMapping
     renderer.toneMappingExposure = 1.05
     const canvas = renderer.domElement
-    canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y'
+    canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab'
     el.prepend(canvas)
 
     const scene = new THREE.Scene()
@@ -156,10 +156,48 @@ export default function WorkScene({ layers, active, onPick, onFail }) {
       const hit = ray.intersectObjects(tiles.map((t) => t.body), false)[0]
       return hit ? tiles.findIndex((t) => t.body === hit.object) : null
     }
-    const onHover = (e) => { const i = pick(e); st.current.hover = i; canvas.style.cursor = i == null ? 'default' : 'pointer' }
+    const onHover = (e) => { const i = pick(e); st.current.hover = i; canvas.style.cursor = i == null ? 'grab' : 'pointer' }
     const onLeave = () => { st.current.hover = null }
-    const onClick = (e) => { const i = pick(e); if (i != null) st.current.onPick(layers[i].id) }
-    canvas.addEventListener('pointermove', onHover); canvas.addEventListener('pointerleave', onLeave); canvas.addEventListener('click', onClick)
+    const onClick = (e) => { if (dragged) return; const i = pick(e); if (i != null) st.current.onPick(layers[i].id) }
+
+    // Drag / swipe (finger or mouse): the ring follows the pointer; on release it settles on the nearest tile (a quick flick carries it further)
+    // and that category opens. Vertical movement still scrolls the page (touch-action: pan-y). A tap on a tile still selects it.
+    let drag = null, dragging = false, dragged = false
+    const radPerPx = () => step / Math.max(120, size.w * 0.24)           // a swipe over about a quarter of the width = one tile
+    const onDown = (e) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return
+      drag = { id: e.pointerId, x: e.clientX, rot0: rot, lastX: e.clientX, lastT: performance.now(), v: 0, on: false }
+    }
+    const onDragMove = (e) => {
+      if (drag && e.pointerId === drag.id) {
+        const dx = e.clientX - drag.x
+        if (!drag.on && Math.abs(dx) > 7) { drag.on = true; dragging = dragged = true; st.current.hover = null; try { canvas.setPointerCapture(e.pointerId) } catch {} canvas.style.cursor = 'grabbing' }
+        if (drag.on) {
+          rot = drag.rot0 + dx * radPerPx()
+          const now = performance.now(), dt = Math.max(1, now - drag.lastT)
+          drag.v = 0.75 * drag.v + 0.25 * ((e.clientX - drag.lastX) / dt)   // px per ms
+          drag.lastX = e.clientX; drag.lastT = now
+          if (reduce) frame(0, 0)
+          return
+        }
+      }
+      if (e.pointerType === 'mouse') onHover(e)
+    }
+    const onUp = (e) => {
+      if (!drag || e.pointerId !== drag.id) return
+      const d = drag; drag = null
+      if (!d.on) return
+      dragging = false
+      try { canvas.releasePointerCapture(e.pointerId) } catch {}
+      canvas.style.cursor = 'grab'
+      const carry = Math.max(-0.8 * step, Math.min(0.8 * step, d.v * 70 * radPerPx()))   // a flick carries the ring on a little, never more than one tile
+      const idx = ((Math.round(-(rot + carry) / step) % N) + N) % N
+      st.current.onPick(layers[idx].id)
+      if (reduce) frame(0, 0)
+      setTimeout(() => { dragged = false }, 60)                           // swallow the click that follows a drag
+    }
+    canvas.addEventListener('pointerdown', onDown); canvas.addEventListener('pointermove', onDragMove); canvas.addEventListener('pointerup', onUp)
+    canvas.addEventListener('pointercancel', onUp); canvas.addEventListener('pointerleave', onLeave); canvas.addEventListener('click', onClick)
 
     // ── per-frame ──
     const step = TAU / N
@@ -168,7 +206,7 @@ export default function WorkScene({ layers, active, onPick, onFail }) {
       const act = st.current.active
       const goal0 = -act * step
       const goal = goal0 + TAU * Math.round((rot - goal0) / TAU)           // shortest way round
-      rot = reduce ? goal : rot + (goal - rot) * Math.min(1, dt * 6 + 0.02)
+      if (!dragging) rot = reduce ? goal : rot + (goal - rot) * Math.min(1, dt * 6 + 0.02)
       const hov = st.current.hover
       tiles.forEach((tl, i) => {
         const a = i * step + rot
@@ -200,7 +238,8 @@ export default function WorkScene({ layers, active, onPick, onFail }) {
 
     let visible = true, raf = 0
     const t0 = performance.now(); let last = t0
-    const tick = () => { raf = requestAnimationFrame(tick); const now = performance.now(), dt = Math.min((now - last) / 1000, 0.05); last = now; if (visible && !document.hidden) frame((now - t0) / 1000, dt) }
+    const adapt = adaptive(renderer, () => resize())
+    const tick = () => { raf = requestAnimationFrame(tick); const now = performance.now(), dt = Math.min((now - last) / 1000, 0.05); last = now; if (visible && !document.hidden) { adapt(dt); frame((now - t0) / 1000, dt) } }
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting }); io.observe(el)
     const ro = new ResizeObserver(resize); ro.observe(el)
     const mo = new MutationObserver(() => { applyTheme(); if (reduce) frame(0, 0) })
@@ -212,7 +251,8 @@ export default function WorkScene({ layers, active, onPick, onFail }) {
     return () => {
       state.redraw = null
       cancelAnimationFrame(raf); removeEventListener('pointermove', onMove)
-      canvas.removeEventListener('pointermove', onHover); canvas.removeEventListener('pointerleave', onLeave); canvas.removeEventListener('click', onClick)
+      canvas.removeEventListener('pointerdown', onDown); canvas.removeEventListener('pointermove', onDragMove); canvas.removeEventListener('pointerup', onUp)
+      canvas.removeEventListener('pointercancel', onUp); canvas.removeEventListener('pointerleave', onLeave); canvas.removeEventListener('click', onClick)
       io.disconnect(); ro.disconnect(); mo.disconnect()
       ;[tileGeo, planeGeo, haloGeo, stageGeo, dotGeo, dustGeo, track.geometry].forEach((g) => g.dispose())
       ;[stageMat, trackMat, dustMat, stageTex, ...textures].forEach((m) => m.dispose())

@@ -10,6 +10,14 @@ import '@fontsource/amiri/arabic-400.css'
 import '@fontsource/anton/latin-400.css'
 import './lib/theme'
 import './lib/i18n'
+import { showDebug } from './lib/webgl'
 import './styles/index.css'
 import App from './App'
 createRoot(document.getElementById('root')).render(<BrowserRouter><App /></BrowserRouter>)
+
+addEventListener('load', showDebug)
+
+// Warm up the Arabic fonts while the page is idle, so the first tap on the language button is instant (no waiting for the font download).
+addEventListener('load', () => (window.requestIdleCallback || ((f) => setTimeout(f, 1500)))(() => {
+  ['400 1em "IBM Plex Sans Arabic"', '600 1em "IBM Plex Sans Arabic"', '700 1em Tajawal', '900 1em Tajawal'].forEach((f) => document.fonts?.load(f, '\u0639').catch(() => {}))
+}, { timeout: 4000 }))

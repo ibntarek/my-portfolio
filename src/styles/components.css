@@ -75,9 +75,10 @@ html[data-cursor="hover"] .cursor-ring { color: var(--accent); }
 }
 .menu-link {
   display: flex; align-items: center; height: var(--row); line-height: 1; text-align: start; color: var(--fg);
-  padding-inline-start: 0; white-space: nowrap; transition: padding-inline-start .45s cubic-bezier(.2, .8, .2, 1);
+  padding-inline-start: 0; white-space: nowrap; width: 100%;
 }
-.menu-link[data-active="true"] { padding-inline-start: .62em; }
+.menu-link[data-active="true"] .menu-label { translate: .62em 0; }
+html[dir="rtl"] .menu-link[data-active="true"] .menu-label { translate: -.62em 0; }
 .menu-num { align-self: flex-start; margin-inline-start: .5em; margin-top: .28em; font: 500 .2em/1 var(--font-mono); letter-spacing: .1em; color: var(--mut); }
 html[dir="rtl"] .menu-link { font-weight: 900; }
 .social { color: var(--fg); transition: color .25s, transform .25s cubic-bezier(.2, .8, .2, 1); }
@@ -90,7 +91,7 @@ html[dir="rtl"] .menu-link { font-weight: 900; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
 /* ── Menu label: text turns to an outline while the accent colour wipes across it ── */
-.menu-label { position: relative; display: inline-block; transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+.menu-label { position: relative; display: inline-block; transition: translate .4s cubic-bezier(.2, .8, .2, 1), transform .2s cubic-bezier(.2, .8, .2, 1); }
 .menu-label__base { color: var(--fg); -webkit-text-stroke: 0 var(--fg); transition: color .4s, -webkit-text-stroke-width .4s; }
 .menu-link[data-active="true"] .menu-label__base { color: transparent; -webkit-text-stroke: 1.5px var(--fg); }
 .menu-label__fill { position: absolute; inset: 0; color: var(--accent); clip-path: inset(-.35em 100% -.35em -.15em); transition: clip-path .65s cubic-bezier(.7, 0, .2, 1); }
@@ -118,8 +119,11 @@ html[dir="rtl"] .menu-label__fill { clip-path: inset(-.35em -.15em -.35em 100%);
 .legend[data-on="true"] { border-color: var(--c); box-shadow: 0 18px 38px -24px color-mix(in srgb, var(--c) 85%, transparent); }
 .legend-dot { display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--c); color: var(--on); transition: transform .4s cubic-bezier(.2, .8, .2, 1); }
 .legend[data-on="true"] .legend-dot { transform: scale(1.12) rotate(-6deg); }
-.legend-chev { transition: transform .35s cubic-bezier(.2, .8, .2, 1); color: var(--mut); }
-.legend[data-on="true"] .legend-chev { transform: rotate(180deg); color: var(--c); }
+.legend-chev { display: grid; place-items: center; flex: none; width: 2.25rem; height: 2.25rem; border-radius: 50%; border: 1px solid var(--ln); color: var(--mut); transition: transform .35s cubic-bezier(.2, .8, .2, 1), border-color .25s, background-color .25s, color .25s; }
+@media (hover: hover) { .legend button:hover .legend-chev { border-color: var(--c); color: var(--c); } }
+.legend button:active .legend-chev { transform: scale(.88); }
+.legend[data-on="true"] .legend-chev { transform: rotate(180deg); color: var(--c); border-color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); }
+.legend[data-on="true"] button:active .legend-chev { transform: rotate(180deg) scale(.88); }
 .chip { display: inline-block; padding: .35rem .85rem; border-radius: 999px; font-size: .875rem; border: 1px solid var(--ln); cursor: default; transition: background-color .25s, color .25s, border-color .25s, transform .25s cubic-bezier(.2, .8, .2, 1); }
 .chip:active { transform: scale(.94); }
 @media (hover: hover) { .chip:hover { background: var(--c, var(--accent)); color: var(--on, var(--on-accent)); border-color: var(--c, var(--accent)); transform: translateY(-3px) scale(1.06); } }
@@ -326,13 +330,10 @@ main:focus { outline: none; }
 
 /* menu page picture */
 .menu-art { font-size: clamp(2.1rem, min(10.5vw, 7.6svh), 5.4rem); }   /* same size as the menu words → the picture lines up with them */
-.menu-art__img { width: 100%; height: 100%; object-fit: contain; object-position: right center; opacity: .6;
-  -webkit-mask-image: linear-gradient(to top, transparent 0, #000 12%); mask-image: linear-gradient(to top, transparent 0, #000 12%); }
+.menu-art__img { width: 100%; height: 100%; object-fit: contain; object-position: right center; opacity: .6; }   /* the soft edges are baked into menu-d.webp / menu-m.webp (no CSS mask: it made opening the menu heavy) */
 @media (min-width: 1024px) {
   .menu-art { display: flex; align-items: center; justify-content: flex-end; padding-inline-end: 3vw; padding-top: 52px; }   /* the words sit ~26px below the screen centre */
-  .menu-art__img { width: auto; height: min(8.4em, 39vw); max-width: 70vw; opacity: 1; margin-top: .3em;
-    -webkit-mask-image: linear-gradient(to top, transparent 0, #000 12%), linear-gradient(to right, transparent 0, #000 5%), linear-gradient(to left, transparent 0, #000 5%); -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(to top, transparent 0, #000 12%), linear-gradient(to right, transparent 0, #000 5%), linear-gradient(to left, transparent 0, #000 5%); mask-composite: intersect; }
+  .menu-art__img { width: auto; height: min(8.4em, 39vw); max-width: 70vw; opacity: 1; margin-top: .3em; }
 }
 
 /* menu page open: nothing behind it may react */
@@ -359,13 +360,7 @@ html.menu-open [data-menu-hide] { opacity: 0 !important; visibility: hidden; tra
 @media (max-width: 1023.98px) {
   .menu-words { flex: 1 0 auto; }
   .menu-art-m { flex: 0 1 auto; height: min(32svh, 52vw); min-height: 0; margin-block: .25rem .75rem; }
-  .menu-art-m__img {
-    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: right bottom; opacity: .92;
-    -webkit-mask-image: linear-gradient(to top, transparent 0, #000 24%), linear-gradient(to right, transparent 0, #000 10%), linear-gradient(to left, transparent 0, #000 3%);
-    -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(to top, transparent 0, #000 24%), linear-gradient(to right, transparent 0, #000 10%), linear-gradient(to left, transparent 0, #000 3%);
-    mask-composite: intersect;
-  }
+  .menu-art-m__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: right bottom; opacity: .92; }
 }
 /* phone held sideways: no room under the words, so the picture takes the free right side */
 @media (max-width: 1023.98px) and (max-height: 520px) {
@@ -455,6 +450,44 @@ html.menu-open [data-menu-hide] { opacity: 0 !important; visibility: hidden; tra
 @media (max-width: 639.98px) { .ctl { background: color-mix(in srgb, var(--bg) 88%, transparent); } }
 /* very narrow phones: the corner label of the menu may wrap, so tighten it */
 @media (max-width: 389.98px) { .menu-art-m ~ div > p { letter-spacing: .1em; font-size: 9px; } }
+
 /* Comment box (Giscus): size it ourselves, so its width never depends on a stylesheet fetched from giscus.app */
 .giscus, .giscus-frame, giscus-widget { display: block; width: 100%; max-width: 100%; }
 .giscus-frame { border: 0; color-scheme: light dark; }
+
+/* ───────── Round 18: lighter, snappier controls ───────── */
+/* no 300 ms tap delay / double-tap zoom, no grey tap flash — a tap reacts at once */
+button, a, [role="button"], [role="tab"], [role="switch"], summary, .ctl, .btn { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+/* while the theme / language switches (lib/veil.js) nothing tweens colours or sizes: one clean repaint instead of hundreds of transitions */
+html.swap *, html.swap *::before, html.swap *::after { transition: none !important; }
+/* header controls: no colour tween (the theme switch handles it), shorter press feedback */
+.ctl { transition: transform .16s cubic-bezier(.2, .8, .2, 1), border-color .2s, box-shadow .2s; }
+/* touch screens / tablets: no live blur behind the header buttons (it is re-computed on every scroll frame) — a more solid glass instead, and a light press */
+@media (pointer: coarse), (max-width: 1023.98px) {
+  .ctl { -webkit-backdrop-filter: none; backdrop-filter: none; background: color-mix(in srgb, var(--bg) 86%, transparent); }
+  .ctl:active { box-shadow: none; transform: scale(.94); }
+  .btn:active { transition-duration: .08s; }
+  /* the big menu words: the outline / colour wipe is quicker and lighter on touch */
+  .menu-label__base { transition: color .2s; }
+  .menu-label__fill { transition-duration: .4s; }
+  .menu-dot { transition-duration: .35s; }
+}
+/* blog shortcut in the header (Home only) */
+.blogbtn { position: relative; }
+.blogbtn__dot { position: absolute; top: 5px; inset-inline-end: 5px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--bg); }
+@media (min-width: 768px) { .blogbtn__dot { top: 6px; inset-inline-end: 8px; } }
+/* Work 3D ring: drag with a finger or the mouse */
+.xscene3d { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+
+/* the page keeps its width when the scrollbar disappears (menu open) → no full-page re-layout on open / close */
+html { scrollbar-gutter: stable; }
+
+/* very narrow phones (320 px): the logo stays a circle at the top too, so the five header items never touch */
+@media (max-width: 349.98px) {
+  .brand[data-open="true"] { padding-inline-end: .25rem; }
+  .brand[data-open="true"] .brand-name { grid-template-columns: 0fr; opacity: 0; }
+}
+
+/* bigger tap area for the small category link in an article header (looks the same) */
+.cat-badge { position: relative; }
+.cat-badge::after { content: ""; position: absolute; inset: -9px -4px; }

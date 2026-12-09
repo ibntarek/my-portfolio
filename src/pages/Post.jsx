@@ -3,7 +3,7 @@ import { useParams, Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import Markdown from 'react-markdown'
 import { ArrowLeft, Check, Clock, Link2 } from 'lucide-react'
-import { posts, loadBody, dateText, PLATFORMS } from '../lib/blog'
+import { posts, loadBody, dateText, PLATFORMS, catOf } from '../lib/blog'
 import PlatformIcon from '../components/ui/PlatformIcon'
 import Giscus from '../components/blog/Giscus'
 import { copyText } from '../lib/contact'
@@ -29,7 +29,7 @@ export default function Post() {
       {p ? (
         <article dir={p.lang === 'ar' ? 'rtl' : 'ltr'} lang={p.lang === 'ar' ? 'ar' : 'en'} className="mt-6">
           <div className="flex flex-wrap items-center gap-3">
-            {p.category && <Link to={`/blog?cat=${p.category}`} className="cat-badge">{t('cat.' + p.category)}</Link>}
+            {p.category && <Link to={`/blog?cat=${catOf(p)}`} className="cat-badge">{t('cat.' + catOf(p))}</Link>}
             {p.platform && PLATFORMS[p.platform] && <span dir="ltr" className="flex items-center gap-1.5 font-mono text-xs text-muted"><PlatformIcon name={p.platform} className="size-4" />{PLATFORMS[p.platform]}</span>}
             {p.difficulty && <span className="rounded-full border border-line px-2.5 py-0.5 font-mono text-xs text-muted">{p.difficulty}</span>}
           </div>

@@ -3,7 +3,7 @@ import { motion } from 'motion/react'
 import { ArrowRight, Clock, FileText } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import PlatformIcon from '../ui/PlatformIcon'
-import { dateText, PLATFORMS } from '../../lib/blog'
+import { dateText, PLATFORMS, catOf } from '../../lib/blog'
 import { rise } from './rise'
 
 // Writeup / article card — same card on the Blog page and in Work (posts live in content/blog/*.md).
@@ -17,7 +17,7 @@ export default function PostCard({ post: p, index = 0 }) {
       <div className="flex items-center justify-between gap-3">
         <span className="grid size-12 shrink-0 place-items-center rounded-xl border border-line text-primary"><FileText className="size-6" aria-hidden /></span>
         <div className="flex min-w-0 flex-col items-end gap-2">
-          {p.category && <span className="cat-badge">{t('cat.' + p.category)}</span>}
+          {p.category && <span className="cat-badge">{t('cat.' + catOf(p))}</span>}
           {plat && <span dir="ltr" className="flex items-center gap-1.5 font-mono text-[11px] text-muted"><PlatformIcon name={p.platform} className="size-4" />{plat}</span>}
         </div>
       </div>

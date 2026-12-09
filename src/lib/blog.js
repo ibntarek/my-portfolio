@@ -3,7 +3,9 @@
 import index from 'virtual:posts'
 
 export const posts = index   // newest first
-export const CATEGORIES = ['networks', 'web', 'crypto', 'vulns', 'os']
+export const CATEGORIES = ['networks', 'web', 'crypto', 'vulns', 'os', 'other']
+// An article whose category is missing or unknown is listed under "Other".
+export const catOf = (p) => (CATEGORIES.includes(p.category) ? p.category : 'other')
 export const PLATFORMS = { thm: 'TryHackMe', portswigger: 'PortSwigger', htb: 'Hack The Box', juice: 'Juice Shop' }
 
 const bodies = import.meta.glob('../content/blog/*.md', { query: '?raw', import: 'default' })

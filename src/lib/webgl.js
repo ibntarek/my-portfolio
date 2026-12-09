@@ -29,7 +29,9 @@ function probe() {
     if (save) { ok = false; reason = 'the browser is in data-saver mode' }
     else if (mem && mem < 1) { ok = false; reason = 'less than 1 GB of memory' }
   }
-  const tier = soft || (mem && mem <= 2) || cores <= 2 ? 'low' : coarse || (mem && mem <= 4) || cores <= 4 ? 'mid' : 'high'
+  // Full quality (pixel ratio up to 2, anti-aliasing) for every normal phone, tablet and computer. Only clearly weak devices start lower:
+  // 'mid' (≤ 4 cores) and 'low' (software rendering, ≤ 2 cores or ≤ 1 GB). Memory is no longer a reason to lower quality (the browser rounds it down, so a 3 GB tablet says 2). adaptive() lowers any scene that still struggles.
+  const tier = soft || cores <= 2 || (mem && mem <= 1) ? 'low' : cores <= 4 ? 'mid' : 'high'
   info = { ok, reason, tier, maxDpr: { low: 1, mid: 1.5, high: 2 }[tier], antialias: tier !== 'low', memoryGB: mem ?? 'n/a', cores, dataSaver: save, touch: coarse, gpu: renderer || 'n/a' }
   window.__3d = info
   return info
@@ -38,15 +40,18 @@ function probe() {
 export const canUse3D = () => probe().ok
 export const quality = () => { const i = probe(); return { dpr: Math.max(0.75, Math.min(devicePixelRatio || 1, i.maxDpr)), antialias: i.antialias } }
 
-// Call with every frame's duration: if the scene keeps running below ~28 fps it lowers its resolution (up to three times) so it stays smooth.
+// Call with every frame's duration. The first ~2.5 s are ignored (the scene is still compiling shaders and uploading textures), then if two
+// windows in a row run below ~25 fps the scene lowers its resolution (up to three times), so a weak device stays smooth and a good one is never touched.
 export function adaptive(renderer, resize) {
-  let acc = 0, count = 0, steps = 0
+  let seen = 0, acc = 0, count = 0, slow = 0, steps = 0
   return (dt) => {
+    if (++seen < 150) return
     acc += dt; count++
-    if (count < 90) return
+    if (count < 120) return
     const avg = acc / count; acc = 0; count = 0
+    slow = avg > 0.04 ? slow + 1 : 0
     const cur = renderer.getPixelRatio()
-    if (avg > 0.036 && cur > 0.75 && steps < 3) { steps++; renderer.setPixelRatio(Math.max(0.75, cur - 0.5)); resize() }
+    if (slow >= 2 && cur > 0.75 && steps < 3) { steps++; slow = 0; renderer.setPixelRatio(Math.max(0.75, cur - 0.5)); resize() }
   }
 }
 

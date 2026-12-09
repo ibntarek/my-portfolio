@@ -126,6 +126,7 @@
   "web": "Web",
   "crypto": "Cryptography & Security",
   "vulns": "Vulnerabilities",
-  "os": "OS"
+  "os": "OS",
+  "other": "Other"
  }
 }

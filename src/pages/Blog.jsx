@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { ArrowDownUp, ArrowLeft, Search, X } from 'lucide-react'
 import PostCard from '../components/work/PostCard'
 import CategoryFilter from '../components/blog/CategoryFilter'
-import { posts, CATEGORIES, TYPES } from '../lib/blog'
+import { posts, CATEGORIES, TYPES, catOf } from '../lib/blog'
 
 const PAGE = 9
 
@@ -24,11 +24,11 @@ export default function Blog() {
   useEffect(() => setShown(PAGE), [cat, type, q, oldest])
   const set = (obj) => setSp((p) => { const n = new URLSearchParams(p); Object.entries(obj).forEach(([k, v]) => (v ? n.set(k, v) : n.delete(k))); return n }, { replace: true })
 
-  const counts = useMemo(() => Object.fromEntries(CATEGORIES.map((c) => [c, posts.filter((p) => p.category === c).length])), [])
+  const counts = useMemo(() => Object.fromEntries(CATEGORIES.map((c) => [c, posts.filter((p) => catOf(p) === c).length])), [])
   const typeCounts = useMemo(() => Object.fromEntries(TYPES.map((x) => [x.id, posts.filter((p) => p.category === 'vulns' && p.type === x.id).length])), [])
   const list = useMemo(() => {
     const needle = q.trim().toLowerCase()
-    const f = posts.filter((p) => (cat === 'all' || p.category === cat) && (!type || p.type === type) && (!needle || [p.title, p.summary, ...(p.tags || [])].join(' ').toLowerCase().includes(needle)))
+    const f = posts.filter((p) => (cat === 'all' || catOf(p) === cat) && (!type || p.type === type) && (!needle || [p.title, p.summary, ...(p.tags || [])].join(' ').toLowerCase().includes(needle)))
     return oldest ? [...f].reverse() : f
   }, [cat, type, q, oldest])
 

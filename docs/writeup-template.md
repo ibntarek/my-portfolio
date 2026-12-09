@@ -3,7 +3,7 @@ title: Short, specific title (e.g. "SQL injection — UNION attack, retrieving d
 date: 2026-12-01            # upload date, YYYY-MM-DD (future date? set "draft: true" until ready)
 subtitle: Optional English (or other-language) subtitle shown under the title
 lang: en                    # en | ar  (sets the reading direction)
-category: web               # networks | web | crypto | vulns | os
+category: web               # networks | web | crypto | vulns | os | other
 type: sqli                  # only when category is vulns: sqli | bac | ssrf | csrf | xss | cmdi | other
 platform: portswigger       # thm | portswigger | htb | juice | (omit for general posts)
 difficulty: Practitioner    # Apprentice / Practitioner / Expert, Easy / Medium / Hard …

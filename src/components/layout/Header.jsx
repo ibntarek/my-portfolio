@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { lockScroll } from '../../lib/scrollLock'
+import { lockScroll, scrollToY } from '../../lib/scrollLock'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
@@ -44,7 +44,7 @@ export default function Header() {
     const jump = () => {
       lockScroll(false)
       const el = id === 'home' ? null : document.getElementById(id)
-      scrollTo({ top: el ? el.getBoundingClientRect().top + scrollY : 0, behavior: 'instant' })
+      scrollToY(el ? el.getBoundingClientRect().top + scrollY : 0)
       requestAnimationFrame(() => setOpen(false))
     }
     if (pathname === '/') jump()

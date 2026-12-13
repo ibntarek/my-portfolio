@@ -10,7 +10,7 @@
   "skip": "Skip to content"
  },
  "hero": {
-  "sub": "Aspiring Cybersecurity Professional | Learning Web Application Security, Penetration Testing, and Vulnerability Assessment.",
+  "sub": "Emerging Cybersecurity Professional | Learning Web Application Security, Penetration Testing, and Vulnerability Assessment.",
   "work": "Explore My Journey",
   "cv": "Download CV",
   "hello": "HELLO, I'M",
@@ -64,7 +64,7 @@
  },
  "contact": {
   "title": "Contact",
-  "text": "Open to cybersecurity opportunities, collaborations, and security discussions.",
+  "text": "Open to work, collaborations, and security discussions.",
   "copy": "Copy {{name}}",
   "copied": "Copied to clipboard",
   "gmail": "Open in Gmail",

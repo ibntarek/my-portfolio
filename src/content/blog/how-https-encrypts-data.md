@@ -1,6 +1,6 @@
 ---
 title: كيف يشفّر بروتوكول HTTPS بياناتك؟
-subtitle: How HTTPS Encrypts Your Data: The TLS Handshake Explained
+subtitle: "How HTTPS Encrypts Your Data: The TLS Handshake Explained"
 date: 2026-12-03
 lang: ar
 category: crypto

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" role="img" aria-labelledby="t d" font-family="'Segoe UI', Roboto, Arial, sans-serif">
+  <title id="t">TLS Handshake</title>
+  <desc id="d">Simplified TLS handshake between a client and a server: Client Hello, Server Hello with certificate, certificate verification, encrypted Premaster Secret, session key derivation, and encrypted data exchange.</desc>
+  <defs>
+    <marker id="aBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#0297DE"/>
+    </marker>
+    <marker id="aOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#FC734D"/>
+    </marker>
+    <linearGradient id="chan" gradientUnits="userSpaceOnUse" x1="165" x2="735" y1="0" y2="0">
+      <stop offset="0" stop-color="#0297DE"/>
+      <stop offset="1" stop-color="#FC734D"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="640" rx="20" fill="#07111C"/>
+  <rect x="1" y="1" width="898" height="638" rx="19" fill="none" stroke="#1B2B3D" stroke-width="2"/>
+
+  <text x="450" y="46" text-anchor="middle" font-size="24" font-weight="700" fill="#F5F7FA">TLS Handshake</text>
+  <text x="450" y="70" text-anchor="middle" font-size="14" fill="#8FA3B8">simplified, classic RSA key exchange</text>
+
+  <!-- endpoints -->
+  <rect x="60" y="90" width="180" height="44" rx="10" fill="#0B2A40" stroke="#0297DE" stroke-width="2"/>
+  <text x="150" y="118" text-anchor="middle" font-size="18" font-weight="600" fill="#F5F7FA">Client (Browser)</text>
+  <rect x="660" y="90" width="180" height="44" rx="10" fill="#0B2A40" stroke="#0297DE" stroke-width="2"/>
+  <text x="750" y="118" text-anchor="middle" font-size="18" font-weight="600" fill="#F5F7FA">Server</text>
+  <line x1="150" y1="134" x2="150" y2="610" stroke="#2A3F55" stroke-width="2" stroke-dasharray="6 6"/>
+  <line x1="750" y1="134" x2="750" y2="610" stroke="#2A3F55" stroke-width="2" stroke-dasharray="6 6"/>
+
+  <!-- 1 Client Hello -->
+  <text x="450" y="174" text-anchor="middle" font-size="17" font-weight="600" fill="#F5F7FA">1. Client Hello</text>
+  <line x1="152" y1="186" x2="748" y2="186" stroke="#0297DE" stroke-width="3" marker-end="url(#aBlue)"/>
+  <text x="450" y="208" text-anchor="middle" font-size="14" fill="#8FA3B8">supported TLS versions + Cipher Suites</text>
+
+  <!-- 2 Server Hello -->
+  <text x="450" y="254" text-anchor="middle" font-size="17" font-weight="600" fill="#F5F7FA">2. Server Hello + Certificate</text>
+  <line x1="748" y1="266" x2="152" y2="266" stroke="#FC734D" stroke-width="3" marker-end="url(#aOrange)"/>
+  <text x="450" y="288" text-anchor="middle" font-size="14" fill="#8FA3B8">chosen cipher + Public Key, signed by a trusted CA</text>
+
+  <!-- 3 verify -->
+  <rect x="40" y="318" width="330" height="58" rx="10" fill="#0B1B2B" stroke="#2A3F55" stroke-width="2"/>
+  <text x="205" y="343" text-anchor="middle" font-size="16" font-weight="600" fill="#F5F7FA">3. Verify the certificate</text>
+  <text x="205" y="364" text-anchor="middle" font-size="13" fill="#8FA3B8">CA signature · domain name · expiry date</text>
+
+  <!-- 4 premaster -->
+  <text x="450" y="416" text-anchor="middle" font-size="17" font-weight="600" fill="#F5F7FA">4. Premaster Secret</text>
+  <line x1="152" y1="428" x2="748" y2="428" stroke="#0297DE" stroke-width="3" marker-end="url(#aBlue)"/>
+  <text x="450" y="450" text-anchor="middle" font-size="14" fill="#8FA3B8">random secret, encrypted with the server's Public Key</text>
+
+  <!-- 5 derive -->
+  <rect x="190" y="478" width="520" height="58" rx="10" fill="#0B1B2B" stroke="#2A3F55" stroke-width="2"/>
+  <text x="450" y="503" text-anchor="middle" font-size="16" font-weight="600" fill="#F5F7FA">5. Server decrypts with its Private Key</text>
+  <text x="450" y="524" text-anchor="middle" font-size="13" fill="#8FA3B8">both sides now derive the same Session Key</text>
+
+  <!-- 6 encrypted channel -->
+  <text x="450" y="574" text-anchor="middle" font-size="17" font-weight="600" fill="#F5F7FA">6. Encrypted data (AES with the Session Key)</text>
+  <rect x="168" y="586" width="564" height="8" rx="4" fill="url(#chan)"/>
+  <path d="M152 590 L170 580 L170 600 z" fill="#0297DE"/>
+  <path d="M748 590 L730 580 L730 600 z" fill="#FC734D"/>
+</svg>
